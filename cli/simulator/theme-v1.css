@@ -1,0 +1,47 @@
+/*
+ * Aivigo theme v1: the colours and shapes of Aivigo as variables, so a utility looks at home beside it.
+ *
+ *   <link rel="stylesheet" href="/_aivigo/theme-v1.css" />
+ *
+ * Set `document.documentElement.dataset.theme = theme` with the theme from `aivigo.getContext()`, and again in
+ * `aivigo.onContextChange`. Text on its surface passes 4.5:1 in both themes. Only adds variables: no element is styled.
+ */
+:root {
+  color-scheme: light dark;
+
+  --aivigo-bg: light-dark(#f7f7f8, #0f0f12);
+  --aivigo-card: light-dark(#ffffff, #18181b);
+  --aivigo-muted: light-dark(#f1f1f4, #212126);
+  --aivigo-border: light-dark(#e4e4e9, #2a2a31);
+  --aivigo-border-strong: light-dark(#d0d0d8, #3a3a43);
+
+  --aivigo-text: light-dark(#18181b, #ededef);
+  --aivigo-text-secondary: light-dark(#55555e, #c4c4cc);
+
+  --aivigo-accent: light-dark(#4f46e5, #818cf8);
+  --aivigo-accent-muted: light-dark(#eef0ff, #23234a);
+  --aivigo-on-accent: light-dark(#ffffff, #0f0f12);
+  --aivigo-text-accent: light-dark(#4338ca, #a5b4fc);
+
+  --aivigo-success: light-dark(#047857, #6ee7b7);
+  --aivigo-success-muted: light-dark(#ecfdf5, #0f2e24);
+  --aivigo-warning: light-dark(#b45309, #fcd34d);
+  --aivigo-warning-muted: light-dark(#fff7e6, #33260f);
+  --aivigo-error: light-dark(#b91c1c, #fca5a5);
+  --aivigo-error-muted: light-dark(#fef2f2, #3a1518);
+  --aivigo-info: light-dark(#1d4ed8, #93c5fd);
+  --aivigo-info-muted: light-dark(#eff6ff, #142545);
+
+  --aivigo-radius-small: 8px;
+  --aivigo-radius: 12px;
+  --aivigo-radius-card: 16px;
+
+  --aivigo-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghi chú nhanh</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/_aivigo/bridge-v1.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <form id="add">
+        <label for="text" id="label"></label>
+        <div class="row">
+          <input id="text" maxlength="200" autocomplete="off" required />
+          <button id="save"></button>
+        </div>
+      </form>
+      <ul id="list"></ul>
+      <p id="empty" hidden></p>
+      <button id="sum" hidden></button>
+      <section id="summary" aria-live="polite"></section>
+    </main>
+  </body>
+</html>

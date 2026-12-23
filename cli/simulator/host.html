@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chạy thử tiện ích</title>
+    <link rel="stylesheet" href="/host.css" />
+    <script type="module" src="/host.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1 id="name">Chạy thử tiện ích</h1>
+      <p>Khung giả lập trên máy bạn. AI trả lời mẫu, dữ liệu lưu trong trình duyệt này, không gửi đi đâu.</p>
+    </header>
+    <form id="settings">
+      <label>Giao diện
+        <select name="theme"><option value="light">Sáng</option><option value="dark">Tối</option></select></label>
+      <label>Ngôn ngữ
+        <select name="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
+      <label>Nơi mở
+        <select name="view"><option value="page">Toàn trang</option><option value="card">Thẻ trong chat</option></select></label>
+      <label>Màn hình
+        <select name="width"><option value="wide">Máy tính</option><option value="phone">Điện thoại 375px</option></select></label>
+      <label>AI và lưu trữ trả về
+        <select name="answer">
+          <option value="ok">Bình thường</option>
+          <option value="slow">Chậm 5 giây</option>
+          <option value="token_limit_reached">Hết hạn mức AI trong gói</option>
+          <option value="utility_daily_limit_reached">Hết lượt AI hôm nay</option>
+          <option value="content_blocked">Nội dung bị chặn</option>
+          <option value="storage_full">Hết chỗ lưu</option>
+          <option value="unavailable">Aivigo đang bận</option>
+        </select></label>
+      <button type="button" id="reset">Xoá dữ liệu và quyền đã cho</button>
+    </form>
+    <main>
+      <iframe id="frame" title="Tiện ích" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="" referrerpolicy="no-referrer"></iframe>
+      <p id="toast" role="status" hidden></p>
+    </main>
+    <section>
+      <h2>Tiện ích đã gọi</h2>
+      <ol id="log" reversed></ol>
+    </section>
+    <dialog id="ask">
+      <form method="dialog">
+        <h2 id="ask-title"></h2>
+        <ul id="ask-list"></ul>
+        <menu><button value="no">Không cho phép</button><button value="yes" class="main">Cho phép</button></menu>
+      </form>
+    </dialog>
+  </body>
+</html>

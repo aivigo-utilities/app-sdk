@@ -1,0 +1,12 @@
+{
+  "name": "aivigo-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make, try and submit utilities that run inside Aivigo",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "aivigo-app": "cli/aivigo-app.mjs" },
+  "files": ["cli", "examples", "schema", "types"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

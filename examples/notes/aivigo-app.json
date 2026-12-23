@@ -1,0 +1,15 @@
+{
+  "id": "quick-notes",
+  "version": "1.0.0",
+  "name": { "vi": "Ghi chú nhanh", "en": "Quick notes" },
+  "description": {
+    "vi": "Ghi lại việc cần nhớ và tóm tắt bằng AI.",
+    "en": "Write down what to remember and sum it up with AI."
+  },
+  "category": "work",
+  "icon": "book",
+  "developer": { "name": "Your name", "support_url": "https://example.com/support" },
+  "page": { "mobile": true },
+  "scopes": ["session", "storage", "ai.user_quota"],
+  "credits": { "daily_user_tokens": 5000 }
+}

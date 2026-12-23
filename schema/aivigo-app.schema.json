@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aivigo utility manifest (aivigo-app.json)",
+  "description": "Manifest v1 of an Aivigo utility. Helps your editor; Aivigo checks it again when you submit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "name",
+    "description",
+    "category",
+    "icon",
+    "developer"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifest_version": {
+      "const": 1,
+      "description": "Version of this format; leave it out or write 1"
+    },
+    "id": {
+      "type": "string",
+      "description": "Address of the utility (app-<id>.…); cannot change after the first version",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "x.y.z; every version sent in must be newer"
+    },
+    "name": {
+      "type": "object",
+      "description": "Name shown in the catalog, in Vietnamese and English",
+      "additionalProperties": false,
+      "required": [
+        "vi",
+        "en"
+      ],
+      "properties": {
+        "vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "description": "One line about what it does, in Vietnamese and English",
+      "additionalProperties": false,
+      "required": [
+        "vi",
+        "en"
+      ],
+      "properties": {
+        "vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      }
+    },
+    "category": {
+      "enum": [
+        "finance",
+        "shopping",
+        "life",
+        "work",
+        "learning"
+      ]
+    },
+    "icon": {
+      "enum": [
+        "coins",
+        "cloud-sun",
+        "sparkles",
+        "ticket-percent",
+        "chart",
+        "calendar",
+        "book",
+        "globe",
+        "puzzle"
+      ]
+    },
+    "developer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "support_url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "support_url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^https://[^\\s\"'<>]+$"
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "description": "It has a page; \"mobile\": whether that page works on a phone",
+      "additionalProperties": false,
+      "required": [
+        "mobile"
+      ],
+      "properties": {
+        "mobile": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "description": "Tools the assistant can call; only for utilities with a server",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "input_schema"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "input_schema": {
+            "type": "object",
+            "description": "JSON Schema of the input, type \"object\", at most 8000 characters",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "csp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connect": {
+          "type": "array",
+          "description": "Hosts the page may call",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+            "not": {
+              "pattern": "\\.(?:local|localhost|internal|test|invalid|lan|home|corp)$"
+            }
+          }
+        },
+        "img": {
+          "type": "array",
+          "description": "Hosts the page may load pictures from",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+            "not": {
+              "pattern": "\\.(?:local|localhost|internal|test|invalid|lan|home|corp)$"
+            }
+          }
+        }
+      }
+    },
+    "egress": {
+      "type": "array",
+      "description": "Hosts the server may reach; only for utilities with a server",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+        "not": {
+          "pattern": "\\.(?:local|localhost|internal|test|invalid|lan|home|corp)$"
+        }
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "description": "What the utility asks of the person; \"session\" is needed whenever there are others",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "session",
+          "profile.basic",
+          "notify.send",
+          "ai.user_quota",
+          "storage"
+        ]
+      }
+    },
+    "industries": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      }
+    },
+    "credits": {
+      "type": "object",
+      "description": "All in Aivigo Credits, which are never money",
+      "additionalProperties": false,
+      "properties": {
+        "install_credits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "default": 0
+        },
+        "ai_billing": {
+          "enum": [
+            "user_quota",
+            "developer_wallet"
+          ],
+          "default": "user_quota"
+        },
+        "daily_user_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "page"
+      ]
+    },
+    {
+      "required": [
+        "tools"
+      ],
+      "properties": {
+        "tools": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "if": {
+    "required": [
+      "scopes"
+    ],
+    "properties": {
+      "scopes": {
+        "minItems": 1
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "scopes": {
+        "contains": {
+          "const": "session"
+        }
+      }
+    }
+  }
+}
